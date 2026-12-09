@@ -46,7 +46,7 @@
     "minimatch@>=7.0.0 <11.0.1": "^11.0.1"
   },
   "devDependencies": {
-    "@cyclonedx/cyclonedx-npm": "6.0.1",
+    "@cyclonedx/cyclonedx-npm": "7.0.1",
     "rimraf": "^6.1.4",
     "tfx-cli": "0.24.2",
     "typescript": "^5.9.3"
