@@ -107,7 +107,7 @@ jobs:
       # unobserved outage. Derive the lists from the first release run's harden-runner
       # summaries and flip all seven jobs then; the workflow-hardening gate keeps this
       # reason in front of whoever edits the file (#23).
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
@@ -273,14 +273,14 @@ jobs:
       # run, so no audit-mode record exists to derive an allowlist from. This job also
       # runs `npm ci` and the per-task installs, whose destinations are npm's registry
       # and CDN rather than a set this file can enumerate (#23).
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.guard.outputs.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           # Nothing here asks for a cache, but setup-node turns one on by itself
@@ -315,14 +315,14 @@ jobs:
       # hardening-exception: egress-audit — same as `guard`: no audit-mode record
       # exists yet, and this job runs `npm ci` plus `tfx extension create`, whose
       # egress is npm's and Microsoft's to change rather than this file's (#23).
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.guard.outputs.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           # Nothing here asks for a cache, but setup-node turns one on by itself
@@ -364,14 +364,14 @@ jobs:
       # in 4cloudguru/pipeline-task-core's publish.yml (fulcio, rekor, tuf-repo-cdn,
       # registry.npmjs.org, api.github.com); confirm it against this job's first real
       # run and flip it then (#23).
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.guard.outputs.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           # Nothing here asks for a cache, but setup-node turns one on by itself
@@ -484,7 +484,7 @@ jobs:
       # exists for this workflow yet. This job downloads artifacts, installs cosign
       # from a GitHub release and verifies against Rekor before creating the draft
       # (#23).
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -586,7 +586,7 @@ jobs:
       # no allowlist, and that fix lives in 4cloudguru/shared-workflows (those are
       # shared reusable workflows, not something this repo's own file can flip) --
       # left for that issue rather than folded in here.
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -607,7 +607,7 @@ jobs:
         with:
           ref: ${{ needs.guard.outputs.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           # Nothing here asks for a cache, but setup-node turns one on by itself
@@ -706,7 +706,7 @@ jobs:
       # hardening-exception: egress-audit — same as `guard`: no observed egress record
       # exists for this workflow yet. This job runs one github-script call against the
       # API and is the cheapest of the seven to flip once that record exists (#23).
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - name: Undraft the release
