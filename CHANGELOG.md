@@ -10,6 +10,13 @@
 > lists only new commits. Nothing was ever published to the Visual Studio Marketplace under any of
 > these versions.
 
+## [1.1.16](https://github.com/sethbacon/azure-pipelines-release-docs/compare/v1.1.15...v1.1.16) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** fail task audits at moderate and override css-what to 8.1.0 ([#327](https://github.com/sethbacon/azure-pipelines-release-docs/issues/327)) ([a517ac8](https://github.com/sethbacon/azure-pipelines-release-docs/commit/a517ac883af07f8146804b1d04c7e7313f665c61))
+
 ## [1.1.15](https://github.com/sethbacon/azure-pipelines-release-docs/compare/v1.1.14...v1.1.15) (2026-11-06)
 
 
