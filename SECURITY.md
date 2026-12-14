@@ -140,7 +140,7 @@ every pull request to `main`, and all of them are configured as required status 
   that exits non-zero, so the counter is proved to fail closed on a commit list it cannot read
   rather than report zero declarations and go green.
 - **Dependency audit** — `npm audit` over the root lockfile and `npm run audit:all` over each task's,
-  with `scripts/check-audit-scope.js` refusing a run that would inspect an empty tree (#20, #54) and
+  failing a task's tree on a `moderate` advisory and the root build toolchain on a `high` one, with `scripts/check-audit-scope.js` refusing a run that would inspect an empty tree (#20, #54) and
   `scripts/check-dependabot-coverage.js` refusing a task directory whose lockfile no
   `.github/dependabot.yml` entry watches — or an entry watching a directory that does not exist
   (#25). Both are dependency-free and run before any install.
@@ -267,6 +267,20 @@ Recorded here as they are accepted, with the reasoning and the decision date.
   suppressed nothing, and they have been deleted: the weekly scan reports against every lockfile
   unfiltered, and reports nothing. The override stays as a floor, so that a dependency which
   brings `adm-zip` back brings a fixed version.
+- **`css-what` is forced to 8.1.0 by an `overrides` entry in Markdown2HtmlV1 and
+  PublishKbArticleV1, above the range its dependents declare** (2026-12-14). Three moderate
+  advisories published 2026-12-10 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff:
+  raw structural delimiters re-emitted from a parsed selector, and two stack exhaustions on deeply
+  nested selectors) are fixed only in `css-what` 8.1.0. Both tasks reach it through `cheerio`, and
+  every `cheerio` release, including the latest 1.2.0, requires `cheerio-select` 2.1.0, which
+  declares `css-what ^6.1.0`, so no in-range release fixes them. They became failing findings when
+  the per-task audit moved from `high` to `moderate` on the same day. Every selector these tasks
+  give `cheerio` is a literal written in this repository (`render.ts` and `html-sanitizer.ts`), and
+  both tasks' suites pass on 8.1.0. `css-what` 8 is ESM-only and declares `node >=20.19.0`: the
+  `Node20_1` handler loads it through `require()` of an ES module, which Node supports unflagged
+  from 20.19.0, and the oldest agent these tasks accept (`minimumAgentVersion` 4.265.1) bundles
+  Node 20.19.4. Remove the override once a `cheerio-select` release declares `css-what` 8.1.0 or
+  later and `cheerio` takes it.
 - **`shelljs` is held at 0.8.5 by an `overrides` entry, below the range its dependents declare**
   (2026-10-05). The cause is `braces` (GHSA-vfj7-8cjw-p6xm), rated high: every published release
   (`<= 3.0.3`, which is also the latest) is vulnerable to a stack-exhaustion denial of service on
