@@ -46,7 +46,7 @@ Bundled packages: 20
 | [nodejs-file-downloader](https://github.com/ibrod83/nodejs-file-downloader) | 4.13.0 | ISC |
 | q | 1.5.1 | MIT |
 | sanitize-filename | 1.6.4 | WTFPL OR ISC |
-| [semver](https://github.com/npm/node-semver) | 5.7.2 | ISC |
+| [semver](https://github.com/npm/node-semver) | 5.7.3 | ISC |
 | [truncate-utf8-bytes](https://github.com/parshap/truncate-utf8-bytes) | 1.0.2 | WTFPL |
 | [undici](https://github.com/nodejs/undici) | 6.29.2 | MIT |
 | [utf8-byte-length](https://github.com/parshap/utf8-byte-length) | 1.0.5 | (WTFPL OR MIT) |
@@ -113,7 +113,7 @@ Bundled packages: 64
 | [safer-buffer](https://github.com/ChALkeR/safer-buffer) | 2.1.2 | MIT |
 | sanitize-filename | 1.6.4 | WTFPL OR ISC |
 | [sanitize-html](https://github.com/apostrophecms/apostrophe) | 2.18.2 | MIT |
-| [semver](https://github.com/npm/node-semver) | 5.7.2 | ISC |
+| [semver](https://github.com/npm/node-semver) | 5.7.3 | ISC |
 | source-map-js | 1.2.2 | BSD-3-Clause |
 | [truncate-utf8-bytes](https://github.com/parshap/truncate-utf8-bytes) | 1.0.2 | WTFPL |
 | uc.micro | 2.1.0 | MIT |
@@ -179,7 +179,7 @@ Bundled packages: 59
 | [safer-buffer](https://github.com/ChALkeR/safer-buffer) | 2.1.2 | MIT |
 | sanitize-filename | 1.6.4 | WTFPL OR ISC |
 | [sanitize-html](https://github.com/apostrophecms/apostrophe) | 2.18.2 | MIT |
-| [semver](https://github.com/npm/node-semver) | 5.7.2 | ISC |
+| [semver](https://github.com/npm/node-semver) | 5.7.3 | ISC |
 | source-map-js | 1.2.2 | BSD-3-Clause |
 | [truncate-utf8-bytes](https://github.com/parshap/truncate-utf8-bytes) | 1.0.2 | WTFPL |
 | [undici](https://github.com/nodejs/undici) | 6.29.2 | MIT |
