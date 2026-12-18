@@ -10,6 +10,13 @@
 > lists only new commits. Nothing was ever published to the Visual Studio Marketplace under any of
 > these versions.
 
+## [1.1.17](https://github.com/sethbacon/azure-pipelines-release-docs/compare/v1.1.16...v1.1.17) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** patch semver for GHSA-rfgr-cjwv-66j6 ([#332](https://github.com/sethbacon/azure-pipelines-release-docs/issues/332)) ([72bbd2f](https://github.com/sethbacon/azure-pipelines-release-docs/commit/72bbd2fae13b279348978a2c8139e46a21592a77))
+
 ## [1.1.16](https://github.com/sethbacon/azure-pipelines-release-docs/compare/v1.1.15...v1.1.16) (2026-12-14)
 
 
