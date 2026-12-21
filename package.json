@@ -47,7 +47,7 @@
   },
   "devDependencies": {
     "@cyclonedx/cyclonedx-npm": "7.0.1",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.5",
     "tfx-cli": "0.24.2",
     "typescript": "^5.9.3"
   }
