@@ -294,6 +294,19 @@ Recorded here as they are accepted, with the reasoning and the decision date.
   from 20.19.0, and the oldest agent these tasks accept (`minimumAgentVersion` 4.265.1) bundles
   Node 20.19.4. Remove the override once a `cheerio-select` release declares `css-what` 8.1.0 or
   later and `cheerio` takes it.
+- **`parse5` is forced to 8.1.1 by an `overrides` entry in Markdown2HtmlV1 and
+  PublishKbArticleV1, above the range its dependents declare** (2026-12-21). The high advisory
+  GHSA-wp8c-jm64-5g84 (denial of service through incorrect low-surrogate pairing), published
+  2026-11-19 and first failing the per-task audits on 2026-12-21, affects `parse5` `>=7.0.0 <8.1.1`
+  and is fixed only in 8.1.1. Both tasks reach it through `cheerio`, and every `cheerio` release,
+  including the latest 1.2.0, declares `parse5 ^7.3.0`, so no in-range release fixes it. The
+  adapters `cheerio` also installs (`parse5-htmlparser2-tree-adapter` 7.1.0, `parse5-parser-stream`
+  7.1.2) stay on 7.x, because their 8.x releases move to `domhandler` 6 while `cheerio` is on
+  `domhandler` 5. Both tasks' suites, including every `html-sanitizer` and `uri-scheme-guard` case
+  that depends on parse5's foreign-content parsing, pass on 8.1.1. Like `css-what` 8, `parse5` 8 is
+  ESM-only, and its `entities` 9 dependency declares `node >=20.19.0`; the `Node20_1` handler loads
+  it the same way, through `require()` of an ES module on the Node 20.19.4 the oldest accepted
+  agent bundles. Remove the override once `cheerio` declares `parse5` 8.1.1 or later.
 - **`shelljs` is held at 0.8.5 by an `overrides` entry, below the range its dependents declare**
   (2026-10-05). The cause is `braces` (GHSA-vfj7-8cjw-p6xm), rated high: every published release
   (`<= 3.0.3`, which is also the latest) is vulnerable to a stack-exhaustion denial of service on
