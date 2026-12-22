@@ -10,6 +10,13 @@
 > lists only new commits. Nothing was ever published to the Visual Studio Marketplace under any of
 > these versions.
 
+## [1.1.18](https://github.com/sethbacon/azure-pipelines-release-docs/compare/v1.1.17...v1.1.18) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** override parse5 to 8.1.1 for GHSA-wp8c-jm64-5g84 ([#340](https://github.com/sethbacon/azure-pipelines-release-docs/issues/340)) ([02c7c17](https://github.com/sethbacon/azure-pipelines-release-docs/commit/02c7c173731b4add8bd803733d60125eba458883))
+
 ## [1.1.17](https://github.com/sethbacon/azure-pipelines-release-docs/compare/v1.1.16...v1.1.17) (2026-12-18)
 
 
