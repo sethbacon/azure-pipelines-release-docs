@@ -144,6 +144,8 @@ every pull request to `main`, and all of them are configured as required status 
   `scripts/check-dependabot-coverage.js` refusing a task directory whose lockfile no
   `.github/dependabot.yml` entry watches — or an entry watching a directory that does not exist
   (#25). Both are dependency-free and run before any install.
+  The per-task audit runs through `scripts/npm-audit-gate.js`, which accepts only the advisories in
+  `scripts/lib/npm-audit-exceptions.json`, each for one package and affected range until its expiry date.
 - **Build and Test** (ubuntu and windows) — the per-task install, compile and test path, and
   `scripts/test-for-each-task.js`, the only self-test here that runs on both matrix legs, because the
   property it proves is platform-specific: it executes the real per-task npm spawn against the real
@@ -191,6 +193,10 @@ restatement in this document is precisely what it has to stop drifting: see the 
 Two of them change how much the list above is worth and so are named here: repository admins can
 bypass required checks entirely (#28), and `npm audit --omit=dev` currently has no production
 dependency to inspect (#20).
+
+## Accepted advisories
+
+**`domutils` HIGH (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr) and MODERATE (GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj, GHSA-pvqx-4ghw-x6gp) — bounded in code, and accepted until 2027-03-23.** Six denial-of-service flaws, fixed only in `domutils` 4.1.0. Markdown2HtmlV1 and PublishKbArticleV1 ship `domutils` 3.2.2 through `cheerio`. (`sanitize-html` installs its own copy, which accepts 4.x and is on the patched 4.1.2.) There is no compatible fix: `cheerio` 1.2.0, the latest, declares `domutils ^3.2.2`, and overriding it to 4.1.2 fails 74 to 88 tests per task, because `domutils` 4 no longer exports the `isTag` that `cheerio-select` 2.1.0, also the latest, calls. The exposure was real: about 1 MB of nested `<div>`s held a task for more than 25 seconds, and 30,000 levels inside a heading overflowed the stack. Both tasks now parse HTML only through `loadHtml()` in `html-sanitizer.ts`, which refuses a document nested more than 512 levels deep before any `domutils` traversal runs. That bounds the three advisories the tasks can reach (`removeSubsets`, `find`, `textContent`); the functions named by the other three are not called. `Tests/NestingDepthL0.ts` holds the limit at every entry point and fails if `src/` parses with `cheerio` any other way. Because a patched `domutils` already exists, the advisories' ranges will not change when `cheerio` catches up, so the expiry date is what forces the next review. Remove the entries once a `cheerio` release accepts `domutils` 4.1.0 or later; keep the depth limit.
 
 ## Defect classes
 
