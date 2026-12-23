@@ -168,13 +168,13 @@ jobs:
       # about the tree.
       - name: Run OSV-Scanner
         id: osv
-        uses: 4cloudguru/shared-workflows/.github/actions/osv-scan@51b396a2f7035e9358ebbd942425cc31bb9b81c9 # v1.30.0
+        uses: 4cloudguru/shared-workflows/.github/actions/osv-scan@756444043b49a57979b0f21550847c4b8226b71c # v1.30.2
         with:
           scan-args: |-
             --recursive
             .
             --format=table
-            --output=osv-results.txt
+            --output-file=osv-results.txt
 
       # Runs even when the scan step failed, so the report is readable in the
       # run's Summary tab rather than only in the step log. `always()` now
