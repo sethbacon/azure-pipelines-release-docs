@@ -174,7 +174,7 @@ jobs:
             --recursive
             .
             --format=table
-            --output=osv-results.txt
+            --output-file=osv-results.txt
 
       # Runs even when the scan step failed, so the report is readable in the
       # run's Summary tab rather than only in the step log. `always()` now
