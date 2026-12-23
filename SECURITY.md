@@ -273,19 +273,15 @@ Recorded here as they are accepted, with the reasoning and the decision date.
   suppressed nothing, and they have been deleted: the weekly scan reports against every task
   lockfile unfiltered. The override stays as a floor, so that a dependency which
   brings `adm-zip` back brings a fixed version.
-- **`glob` 7.2.3 (GHSA-c6wh-w8c3-cv3g, moderate) is suppressed in the root `osv-scanner.toml`
-  until 2027-03-31** (2026-12-18, #280). An absolute `ignore` pattern is silently bypassed when
-  the `root`/`cwd` path contains braces; the fix is in `glob` 14.0.6. The only affected copy is
-  installed under the root's `"shelljs": "0.8.5"` override (the `shelljs` entry below):
-  `shelljs` 0.8.5 declares `glob ^7.0.0`, and 7.2.3 is the last 7.x, so there is no patched
-  release in range. Dropping the override brings back the unpatched `braces` HIGH. Overriding
-  `glob` to 14.x would put a major version `shelljs` 0.8.5 was never written against under
-  `tfx extension create`. The input the advisory needs is never supplied: `shelljs` calls
-  `glob.sync(pattern, config.globOptions)`, and nothing in the tree sets `globOptions`. Its only
-  root caller, `tfx-cli` 0.24.2, makes three calls (`mkdir('-p', …)` twice and `cp()` once),
-  none with options. It is root build tooling only and ships in no task, and the root audit,
-  which fails only on high, does not see it. The file filters only the root lockfile beside it.
-  Remove the entry together with the `shelljs` override once `braces` ships a patched release.
+- **`glob` (GHSA-c6wh-w8c3-cv3g, moderate) was suppressed in the root `osv-scanner.toml`**
+  (2026-12-18, #280; **resolved 2026-12-23**). The suppressed copy was `glob` 7.2.3, installed
+  only because the root's `"shelljs": "0.8.5"` override (the `shelljs` entry below) declares
+  `glob ^7.0.0`. The advisory has since been narrowed to `glob` 14.0.0 up to 14.0.6, and the root
+  now overrides every `glob` to `^15.0.8`, so the unsupported 7.x copy is gone and the file, which
+  held only that entry, has been deleted. `shelljs` 0.8.5 was not written against `glob` 15, so it
+  was tested: listing, copying, moving, deleting and wildcards give the same results on both,
+  except that `glob` 15 does not sort its matches. `tfx-cli` 0.24.2 passes `shelljs` only literal
+  paths. The `shelljs` override stays until `braces` ships a patched release.
 - **`css-what` is forced to 8.1.0 by an `overrides` entry in Markdown2HtmlV1 and
   PublishKbArticleV1, above the range its dependents declare** (2026-12-14). Three moderate
   advisories published 2026-12-10 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff:
