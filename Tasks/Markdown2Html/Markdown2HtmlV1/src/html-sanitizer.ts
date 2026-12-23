@@ -2,7 +2,9 @@
 // @shared-module-policy: Apply allowlist-sanitizer fixes to both copies until
 //   the terraform-side Markdown2Html/PublishKbArticle tasks are removed (#1046).
 //   Enforced by scripts/check-shared-modules.js.
-// @shared-module-status: IN-SYNC
+// @shared-module-status: DIVERGED — only until sethbacon/azure-pipelines-terraform#1354
+//   merges: this copy has the loadHtml() depth limit first, because each
+//   repository's replay compares it with the other's main. Return it to IN-SYNC then.
 /**
  * Shared HTML allowlist sanitizer for the two consumers of the ServiceNow
  * KB-publishing pipeline: Markdown2Html's render-time `convertMarkdownToHtml()`
