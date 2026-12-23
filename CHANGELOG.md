@@ -10,6 +10,13 @@
 > lists only new commits. Nothing was ever published to the Visual Studio Marketplace under any of
 > these versions.
 
+## [1.1.19](https://github.com/sethbacon/azure-pipelines-release-docs/compare/v1.1.18...v1.1.19) (2026-12-23)
+
+
+### Bug Fixes
+
+* refuse deeply nested HTML and accept the unfixable domutils advisories ([#343](https://github.com/sethbacon/azure-pipelines-release-docs/issues/343)) ([646928b](https://github.com/sethbacon/azure-pipelines-release-docs/commit/646928b8889e74a99c874e1ae9261cc12f5ae94d))
+
 ## [1.1.18](https://github.com/sethbacon/azure-pipelines-release-docs/compare/v1.1.17...v1.1.18) (2026-12-22)
 
 
