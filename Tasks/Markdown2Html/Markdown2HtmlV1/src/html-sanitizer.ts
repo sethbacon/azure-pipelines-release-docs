@@ -2,7 +2,9 @@
 // @shared-module-policy: Apply allowlist-sanitizer fixes to both copies until
 //   the terraform-side Markdown2Html/PublishKbArticle tasks are removed (#1046).
 //   Enforced by scripts/check-shared-modules.js.
-// @shared-module-status: IN-SYNC
+// @shared-module-status: DIVERGED — only until sethbacon/azure-pipelines-terraform#1354
+//   merges: this copy has the loadHtml() depth limit first, because each
+//   repository's replay compares it with the other's main. Return it to IN-SYNC then.
 /**
  * Shared HTML allowlist sanitizer for the two consumers of the ServiceNow
  * KB-publishing pipeline: Markdown2Html's render-time `convertMarkdownToHtml()`
@@ -247,13 +249,54 @@ export function applyAllowlistSanitizer(html: string): string {
 }
 
 /**
+ * Deepest element nesting accepted from a parsed document, in DOM levels
+ * including <html> and <body>. No real article comes near it.
+ */
+export const MAX_HTML_DEPTH = 512;
+
+/**
+ * Parse HTML with cheerio and refuse a document nested deeper than
+ * MAX_HTML_DEPTH. Every cheerio parse in Markdown2Html and PublishKbArticle goes
+ * through here.
+ *
+ * cheerio 1.2.0 selects and reads text through domutils 3, whose traversals take
+ * quadratic time on deep nesting (GHSA-qx47-vpjg-465w, GHSA-42h4-gpjh-8xhf) and
+ * whose text extraction recurses per level (GHSA-f3vc-4w2g-4762): about 1 MB of
+ * nested <div>s held a task for more than 25 seconds, and 30,000 levels inside a
+ * heading overflowed the stack. The fix is domutils 4, which no cheerio release
+ * accepts.
+ *
+ * The depth is measured on the parsed tree, not by counting tags, so implied end
+ * tags and reparented content cannot make the count differ from the tree that is
+ * then queried. Parsing is linear in the input, and this walk uses its own stack
+ * and no domutils function, so it is safe on the input it refuses.
+ */
+export function loadHtml(html: string): cheerio.CheerioAPI {
+    const $ = cheerio.load(html, { xmlMode: false });
+    const pending: { node: unknown; depth: number }[] = [{ node: $.root()[0], depth: 0 }];
+    for (let next = pending.pop(); next; next = pending.pop()) {
+        const { node, depth } = next;
+        const children = (node as { children?: unknown[] }).children;
+        if (!children) continue;
+        // The root is level 0; a text node is a leaf and adds no nesting.
+        if (depth > MAX_HTML_DEPTH) {
+            throw new Error(`The HTML is nested more than ${MAX_HTML_DEPTH} elements deep, which is not supported. Reduce the nesting and run the task again.`);
+        }
+        for (const child of children) {
+            pending.push({ node: child, depth: depth + 1 });
+        }
+    }
+    return $;
+}
+
+/**
  * Defense-in-depth pre-filter: the original hand-rolled guards, retained beneath
  * the allowlist sanitizer. Uses cheerio/parse5 (foreign-content-aware) so an
  * mXSS carrier's whole subtree is removed intact before the allowlist pass — see
  * sanitizeRenderedHtml for why this must precede sanitize-html.
  */
 function applyDefenseInDepthGuards(html: string): string {
-    const $ = cheerio.load(html, { xmlMode: false });
+    const $ = loadHtml(html);
     // Remove executable / embedding elements (script/iframe/object/embed/
     // noscript) outright. <form> has no legitimate use in a KB article
     // fragment, and an action="javascript:..." attribute is otherwise a
