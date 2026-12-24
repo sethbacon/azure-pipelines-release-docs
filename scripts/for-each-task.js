@@ -79,9 +79,8 @@ const ACTIONS = {
   // advisories lib/npm-audit-exceptions.json accepts, each until it expires or
   // its affected range changes (SECURITY.md).
   audit: (dir) => node([path.join(root, 'scripts', 'npm-audit-gate.js'), '--audit-level=moderate'], { cwd: path.join(root, dir) }),
-  // Executes the COMPILED entry point the agent runs, so a CI leg on another Node
-  // major proves the shipped artefact loads there. task.json declaring a Node20_1
-  // handler that only ever ran under Node 24 is the gap this closes. Through
+  // Executes the COMPILED entry point the agent runs, which proves that
+  // the shipped artefact loads; the suites mock most dependencies. Through
   // smoke-compiled-task.js rather than a bare `node src/index.js`, because the
   // exit code alone cannot fail on a load error: azure-pipelines-task-lib's
   // process-wide uncaughtException listener records it as `Unhandled: ...` and

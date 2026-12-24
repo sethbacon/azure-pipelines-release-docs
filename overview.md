@@ -48,8 +48,7 @@ extension during the migration window.
 
 ## Requirements
 
-- An Azure Pipelines agent with Node 24 (a `Node20_1` fallback handler is provided). Tested on
-  Windows and Linux agents.
+- An Azure Pipelines agent with Node 24 (version 4.265.1 or later). Tested on Windows and Linux agents.
 - The extension requests the `vso.build` scope only.
 
 ## Support

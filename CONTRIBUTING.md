@@ -97,8 +97,8 @@ npm install                           # or Tasks/PublishKbArticle/PublishKbArtic
      implementations they protect, which is why this repository carries no `scripts/test-check-*`
      for them.
    - `Build and Test` — on Ubuntu and Windows: installs each task's dependencies, compiles, and runs
-     `npm run test:all`, then re-runs the compiled entry point of every task under Node 20 (the
-     `Node20_1` execution-handler fallback) to prove it still loads there. It runs through
+     `npm run test:all`, then runs the compiled entry point of every task to prove that its
+     dependencies load, which the mocked suites cannot show. It runs through
      `scripts/smoke-compiled-task.js`, which also fails a run that ended outside the task's own
      error handling even at exit 0, since task-lib turns an uncaught load error into a recorded
      `Unhandled:` result rather than a non-zero exit.

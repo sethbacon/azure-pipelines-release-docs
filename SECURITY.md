@@ -291,10 +291,8 @@ Recorded here as they are accepted, with the reasoning and the decision date.
   declares `css-what ^6.1.0`, so no in-range release fixes them. They became failing findings when
   the per-task audit moved from `high` to `moderate` on the same day. Every selector these tasks
   give `cheerio` is a literal written in this repository (`render.ts` and `html-sanitizer.ts`), and
-  both tasks' suites pass on 8.1.0. `css-what` 8 is ESM-only and declares `node >=20.19.0`: the
-  `Node20_1` handler loads it through `require()` of an ES module, which Node supports unflagged
-  from 20.19.0, and the oldest agent these tasks accept (`minimumAgentVersion` 4.265.1) bundles
-  Node 20.19.4. Remove the override once a `cheerio-select` release declares `css-what` 8.1.0 or
+  both tasks' suites pass on 8.1.0. `css-what` 8 is ESM-only and declares `node >=20.19.0`: both
+  tasks load it through `require()` of an ES module, which Node 24 supports. Remove the override once a `cheerio-select` release declares `css-what` 8.1.0 or
   later and `cheerio` takes it.
 - **`parse5` is forced to 8.1.1 by an `overrides` entry in Markdown2HtmlV1 and
   PublishKbArticleV1, above the range its dependents declare** (2026-12-21). The high advisory
@@ -306,9 +304,8 @@ Recorded here as they are accepted, with the reasoning and the decision date.
   7.1.2) stay on 7.x, because their 8.x releases move to `domhandler` 6 while `cheerio` is on
   `domhandler` 5. Both tasks' suites, including every `html-sanitizer` and `uri-scheme-guard` case
   that depends on parse5's foreign-content parsing, pass on 8.1.1. Like `css-what` 8, `parse5` 8 is
-  ESM-only, and its `entities` 9 dependency declares `node >=20.19.0`; the `Node20_1` handler loads
-  it the same way, through `require()` of an ES module on the Node 20.19.4 the oldest accepted
-  agent bundles. Remove the override once `cheerio` declares `parse5` 8.1.1 or later.
+  ESM-only, and its `entities` 9 dependency declares `node >=20.19.0`; the
+  tasks load it the same way. Remove the override once `cheerio` declares `parse5` 8.1.1 or later.
 - **`shelljs` is held at 0.8.5 by an `overrides` entry, below the range its dependents declare**
   (2026-10-05). The cause is `braces` (GHSA-vfj7-8cjw-p6xm), rated high: every published release
   (`<= 3.0.3`, which is also the latest) is vulnerable to a stack-exhaustion denial of service on
