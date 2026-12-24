@@ -167,7 +167,7 @@ concerns so each can be versioned, reviewed and trusted on its own terms.
   `scripts/lib/package-contents.js`, and a file matching no rule is a build/CI failure that names it
   rather than a file that silently ships or silently vanishes. See that file for the reasoning and
   for what the allowlist costs when a task legitimately adds a new asset type.
-- Node 24 execution handler with a `Node20_1` fallback for agents lacking the Node 24 runner.
+- Node 24 execution handler only.
 - Shared primitives come from `@4cloudguru/pipeline-task-core` (platform-agnostic) and
   `@4cloudguru/pipeline-task-ado` (the half that may name Azure DevOps — input parsing, the agent
   proxy dispatcher, `tasks.loc`) rather than being copied in. Both publish to the public npm

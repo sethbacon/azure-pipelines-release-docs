@@ -88,7 +88,7 @@ jobs:
         run: node scripts/test-gates.js
       - name: Audit gate accepts only the advisories it was told to
         run: node scripts/test-npm-audit-gate.js
-      - name: Node 20 smoke gate detects a crash the exit code hides
+      - name: Compiled-task smoke gate detects a crash the exit code hides
         run: node scripts/test-smoke-compiled-task.js
       # Nothing compares THIRD_PARTY_NOTICES.md with what the .vsix bundles, so the
       # generator is the only place its accuracy is decided. This holds it to the
@@ -263,13 +263,12 @@ jobs:
         run: node scripts/generate-third-party-notices.js --check
       - run: npm run compile
       - run: npm run test:coverage:all
-      # Both task.json files declare a Node20_1 handler beside Node24, so an agent
-      # without Node 24 runs the shipped artefact under Node 20 — a runtime nothing
-      # here executed until this leg. azure-pipelines-terraform smoke-tested these
-      # same two tasks that way before they moved (its #654).
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 20
+      # The suite above mocks most dependencies, so it cannot see one that does not load.
+      # This runs the compiled entry point the agent runs, with no inputs, and fails unless
+      # the task's own error handling ended the run. The exit code alone cannot show that:
+      # azure-pipelines-task-lib records an uncaught load error and lets the process exit 0,
+      # which is how undici 8 once shipped in both tasks of azure-pipelines-packer without
+      # loading. scripts/test-smoke-compiled-task.js proves the check.
       - run: npm run smoke:all
 
   audit:
