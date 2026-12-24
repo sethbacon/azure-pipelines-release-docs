@@ -10,6 +10,18 @@
 > lists only new commits. Nothing was ever published to the Visual Studio Marketplace under any of
 > these versions.
 
+## [1.2.0](https://github.com/sethbacon/azure-pipelines-release-docs/compare/v1.1.19...v1.2.0) (2026-12-24)
+
+
+### Features
+
+* run every task on Node 24 only ([#351](https://github.com/sethbacon/azure-pipelines-release-docs/issues/351)) ([b324e86](https://github.com/sethbacon/azure-pipelines-release-docs/commit/b324e86edfbdf8e7360b11f4790ded07eb83a045))
+
+
+### Bug Fixes
+
+* **security:** refuse dangling symlinks in the containment check ([#349](https://github.com/sethbacon/azure-pipelines-release-docs/issues/349)) ([ff6b0d3](https://github.com/sethbacon/azure-pipelines-release-docs/commit/ff6b0d3b9e2b3ecdacc86391b41d87bdbbd9b73e))
+
 ## [1.1.19](https://github.com/sethbacon/azure-pipelines-release-docs/compare/v1.1.18...v1.1.19) (2026-12-23)
 
 
