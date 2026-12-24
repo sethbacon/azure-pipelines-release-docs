@@ -5,9 +5,8 @@ import * as path from 'path';
 import { isWithinWorkingDirectory } from '../src/path-containment';
 
 /**
- * Direct tests for the containment guard. The other tasks that carry this module
- * are held byte-identical to it by scripts/check-shared-modules.js, so one suite
- * covers every copy.
+ * Direct tests for the containment guard. Every task that carries the module runs
+ * them, because the coverage floor is measured per task.
  */
 describe('path containment', function () {
     let tmpRoot: string;
