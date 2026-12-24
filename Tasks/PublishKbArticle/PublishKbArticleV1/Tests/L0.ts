@@ -25,6 +25,7 @@ import { snRequest, withRetry } from '../src/servicenow-http';
 import { fakeKbInstance, FakeKbInstance } from './fake-kb-instance';
 // Direct unit tests for the shared retry.ts module (retryAsync + parseRetryAfterMs).
 import './RetryL0';
+import './PathContainmentL0';
 // Direct unit tests for the shared html-sanitizer.ts allowlist policy and
 // sanitizeHtmlForPublish's full-document <body> extraction/splice (#820/#835).
 import './AllowlistSanitizerL0';

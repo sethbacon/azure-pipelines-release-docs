@@ -29,6 +29,7 @@ import { parseFileList, processFileList, processFrontMatterDriven } from '../src
 // from a directory listing. mocha only runs Tests/L0.ts, so they are pulled
 // in here.
 import './TocInjectionEscapingL0';
+import './PathContainmentL0';
 import './DangerousTagsRemovalL0';
 import './DataImageSvgXmlStrippingL0';
 import './CssEscapeBypassL0';
