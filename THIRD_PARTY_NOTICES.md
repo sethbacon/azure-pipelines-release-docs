@@ -53,7 +53,7 @@ Bundled packages: 20
 
 ## PipelineMarkdown2Html
 
-Bundled packages: 64
+Bundled packages: 63
 
 | Package | Version | Licence |
 | --- | --- | --- |
@@ -84,16 +84,16 @@ Bundled packages: 64
 | [entities](https://github.com/fb55/entities) | 9.0.0 | BSD-2-Clause |
 | escape-string-regexp | 4.0.0 | MIT |
 | follow-redirects | 1.16.2 | MIT |
-| highlight.js | 11.12.0 | BSD-3-Clause |
+| highlight.js | 11.13.0 | BSD-3-Clause |
 | htmlparser2 | 10.1.0 | MIT |
 | htmlparser2 | 12.0.0 | MIT |
 | https-proxy-agent | 5.0.1 | MIT |
 | iconv-lite | 0.6.3 | MIT |
 | is-plain-object | 5.1.0 | MIT |
 | js-yaml | 4.3.2 | MIT |
-| [launder](https://github.com/apostrophecms/apostrophe) | 1.7.2 | MIT |
+| [launder](https://github.com/apostrophecms/apostrophe) | 1.7.3 | MIT |
 | linkify-it | 5.0.2 | MIT |
-| markdown-it | 14.3.3 | MIT |
+| markdown-it | 14.3.4 | MIT |
 | mdurl | 2.0.0 | MIT |
 | mime-db | 1.52.0 | MIT |
 | mime-types | 2.1.35 | MIT |
@@ -102,7 +102,6 @@ Bundled packages: 64
 | nanoid | 3.3.18 | MIT |
 | [nodejs-file-downloader](https://github.com/ibrod83/nodejs-file-downloader) | 4.13.0 | ISC |
 | [nth-check](https://github.com/fb55/nth-check) | 2.1.1 | BSD-2-Clause |
-| [parse-srcset](https://github.com/albell/parse-srcset) | 1.0.2 | MIT |
 | parse5 | 8.1.1 | MIT |
 | parse5-htmlparser2-tree-adapter | 7.1.0 | MIT |
 | parse5-parser-stream | 7.1.2 | MIT |
@@ -112,7 +111,7 @@ Bundled packages: 64
 | q | 1.5.1 | MIT |
 | [safer-buffer](https://github.com/ChALkeR/safer-buffer) | 2.1.2 | MIT |
 | sanitize-filename | 1.6.4 | WTFPL OR ISC |
-| [sanitize-html](https://github.com/apostrophecms/apostrophe) | 2.18.2 | MIT |
+| [sanitize-html](https://github.com/apostrophecms/apostrophe) | 2.19.0 | MIT |
 | [semver](https://github.com/npm/node-semver) | 5.7.3 | ISC |
 | source-map-js | 1.2.2 | BSD-3-Clause |
 | [truncate-utf8-bytes](https://github.com/parshap/truncate-utf8-bytes) | 1.0.2 | WTFPL |
@@ -124,7 +123,7 @@ Bundled packages: 64
 
 ## PipelinePublishKbArticle
 
-Bundled packages: 59
+Bundled packages: 58
 
 | Package | Version | Licence |
 | --- | --- | --- |
@@ -161,7 +160,7 @@ Bundled packages: 59
 | https-proxy-agent | 5.0.1 | MIT |
 | iconv-lite | 0.6.3 | MIT |
 | is-plain-object | 5.1.0 | MIT |
-| [launder](https://github.com/apostrophecms/apostrophe) | 1.7.2 | MIT |
+| [launder](https://github.com/apostrophecms/apostrophe) | 1.7.3 | MIT |
 | mime-db | 1.52.0 | MIT |
 | mime-types | 2.1.35 | MIT |
 | minimatch | 3.1.5 | ISC |
@@ -169,7 +168,6 @@ Bundled packages: 59
 | nanoid | 3.3.20 | MIT |
 | [nodejs-file-downloader](https://github.com/ibrod83/nodejs-file-downloader) | 4.13.0 | ISC |
 | [nth-check](https://github.com/fb55/nth-check) | 2.1.1 | BSD-2-Clause |
-| [parse-srcset](https://github.com/albell/parse-srcset) | 1.0.2 | MIT |
 | parse5 | 8.1.1 | MIT |
 | parse5-htmlparser2-tree-adapter | 7.1.0 | MIT |
 | parse5-parser-stream | 7.1.2 | MIT |
@@ -178,7 +176,7 @@ Bundled packages: 59
 | q | 1.5.1 | MIT |
 | [safer-buffer](https://github.com/ChALkeR/safer-buffer) | 2.1.2 | MIT |
 | sanitize-filename | 1.6.4 | WTFPL OR ISC |
-| [sanitize-html](https://github.com/apostrophecms/apostrophe) | 2.18.2 | MIT |
+| [sanitize-html](https://github.com/apostrophecms/apostrophe) | 2.19.0 | MIT |
 | [semver](https://github.com/npm/node-semver) | 5.7.3 | ISC |
 | source-map-js | 1.2.2 | BSD-3-Clause |
 | [truncate-utf8-bytes](https://github.com/parshap/truncate-utf8-bytes) | 1.0.2 | WTFPL |
