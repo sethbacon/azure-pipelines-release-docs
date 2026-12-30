@@ -26,6 +26,12 @@ const FAMILIES = [
         modules: ['uri-scheme-guard.ts'],
     },
     {
+        // The check of its CSS part against what a browser reads as comment, string and
+        // escape, so that both tasks run it on their own copy.
+        dirs: [MARKDOWN_SRC, PUBLISH_SRC].map((dir) => dir.replace(/src$/, 'Tests')),
+        modules: ['CssTokenizerL0.ts'],
+    },
+    {
         // The allowlist HTML sanitizer itself (azure-pipelines-terraform#820):
         // before it, PublishKbArticle's raw htmlFile input was only ever
         // DENYLIST-validated (html-validate.ts) and then published VERBATIM, so a
