@@ -10,6 +10,13 @@
 > lists only new commits. Nothing was ever published to the Visual Studio Marketplace under any of
 > these versions.
 
+## [1.2.1](https://github.com/sethbacon/azure-pipelines-release-docs/compare/v1.2.0...v1.2.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* find CSS comments as a browser does before checking author styles ([#360](https://github.com/sethbacon/azure-pipelines-release-docs/issues/360)) ([ea8ab27](https://github.com/sethbacon/azure-pipelines-release-docs/commit/ea8ab27e4573bbcc78c87843e4ba625d6291b6ee))
+
 ## [1.2.0](https://github.com/sethbacon/azure-pipelines-release-docs/compare/v1.1.19...v1.2.0) (2026-12-28)
 
 
