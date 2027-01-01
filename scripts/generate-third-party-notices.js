@@ -85,7 +85,7 @@ out.push('has been pruned.');
 out.push('');
 out.push('A dependency update moves a lockfile and not this file, so between releases it');
 out.push('can trail `main`. It is regenerated on the Release PR');
-out.push('(`.github/workflows/release-pr-minor-bumps.yml`), and the release build runs the');
+out.push('(`.github/workflows/release-please.yml`), and the release build runs the');
 out.push('generator with `--check` and refuses a copy that does not match what it bundles.');
 out.push('');
 
@@ -135,7 +135,7 @@ if (CHECK) {
       console.error(`    lockfiles : ${want[line] === undefined ? '(end of file)' : want[line]}`);
     }
     console.error('Regenerate it with `node scripts/generate-third-party-notices.js` after `npm run deps`.');
-    console.error('On a Release PR .github/workflows/release-pr-minor-bumps.yml does that and pushes the result.');
+    console.error('On a Release PR .github/workflows/release-please.yml does that and pushes the result.');
     process.exit(1);
   }
   console.log(`THIRD_PARTY_NOTICES.md is current (${total} bundled package entries)`);
