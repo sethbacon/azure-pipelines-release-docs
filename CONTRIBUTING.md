@@ -182,14 +182,16 @@ shape as the sibling extensions:
 1. Merge conventional-commit PRs to `main` — release-please accumulates them.
 2. release-please opens a Release PR that bumps `azure-devops-extension.json`'s `version` and updates
    `CHANGELOG.md`.
-3. Per-task `Minor` bumps are applied automatically on the Release PR
-   (`.github/workflows/release-pr-minor-bumps.yml` → `scripts/bump-minor-versions.js`), backstopped by
+3. Per-task `Minor` bumps are applied automatically on the Release PR by the `auto-bump` job in
+   `.github/workflows/release-please.yml`, which runs `scripts/bump-minor-versions.js` from `main` after
+   every push to `main`. It does not run on the pull request itself, because it uses the release App
+   key, which only `main` can read (see [SECURITY.md](SECURITY.md)). It is backstopped by
    the `Release PR Minor Bumps` check (`scripts/check-minor-bumps.js`) and, at tag time,
    `release.yml`'s own re-run of the same script. Manual fallback, only if that automation is broken:
    run `node scripts/bump-minor-versions.js` from the repo root, or bump `Minor` by hand in whichever of
    `Tasks/Changelog/ChangelogV1/task.json`, `Tasks/Markdown2Html/Markdown2HtmlV1/task.json` or
    `Tasks/PublishKbArticle/PublishKbArticleV1/task.json` changed since the last release.
-4. `THIRD_PARTY_NOTICES.md` is regenerated on the Release PR by the same workflow. A dependency update
+4. `THIRD_PARTY_NOTICES.md` is regenerated from `main` by the same workflow and pushed to the Release PR. A dependency update
    moves a lockfile and not the notices, so between releases the file can trail `main`; on the Release
    PR, `Build and Test` runs `node scripts/generate-third-party-notices.js --check` and fails if it is
    stale, and `release.yml`'s `build` job runs the same check against what it has just built. Manual

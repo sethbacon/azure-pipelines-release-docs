@@ -89,6 +89,13 @@ approval nobody could ever give (#50). The environment is consequently a self-re
 an independent second-party check — an honest, working control for a one-person project, not the
 stronger guarantee the phrase "environment protection" might otherwise imply.
 
+The `release-automation` environment holds `RELEASE_DISPATCH_APP_KEY`, the key of the App that opens
+the Release PR and pushes the version bumps and notices to it. Its deployment rule must allow the
+branch `main` and nothing else, and the repository must not have a repository secret of the same
+name: any workflow on any branch can read one of those. A job that needs the key names the
+environment and runs on `push`, `schedule` or `workflow_dispatch`, never on `pull_request`. The
+`release-key-environment` job in `.github/workflows/weekly-security.yml` verifies both conditions.
+
 This table is machine-checked: `4cloudguru/shared-workflows`' `check-docs-claims` composite action,
 run by the CI job **Check Documented Claims** at a full-SHA pin, reads it on every pull request and
 compares each row against `.github/workflows/`. The comparison runs in both directions. A row marked
@@ -227,6 +234,11 @@ Recorded here as they are accepted, with the reasoning and the decision date.
   choosing between three options in `sethbacon/azure-pipelines-packer#263` and every host of this
   workflow has to land the same one, so it is deliberately **not** resolved here. Until it is, a
   Dependabot PR needs an admin merge after confirming it touches nothing the signatures analyse.
+- **`SUITE_READ_APP_KEY` stays a repository secret** (2027-01-01). Unlike the release App key it cannot
+  move to an environment that only `main` can use: `replay` reads it and is required on every pull
+  request, so such an environment would block them all. What remains is that anyone who can push a
+  branch here can write a workflow that reads the key. That App is set up to read only, and the sole
+  maintainer is the only account with write access. Revisit before giving write access to anyone else.
 - **`.github/workflows/release.yml` runs entirely on `egress-policy: audit`** (2026-08-19, #23). It
   is the most privileged workflow in the repository — `id-token`, `attestations` and `contents:
   write` — and it has now run seven times (`v0.2.0` through `v1.0.2`), all successfully, so an

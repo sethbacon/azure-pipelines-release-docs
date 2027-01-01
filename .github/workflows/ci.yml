@@ -255,7 +255,7 @@ jobs:
       # THIRD_PARTY_NOTICES.md, so on main the file trails what the tasks bundle,
       # and holding every Dependabot pull request to it would make this job red
       # for a reason its author cannot act on. The Release PR is where it has to
-      # be right: release-pr-minor-bumps.yml regenerates it there, and this
+      # be right: release-please.yml regenerates it there, and this
       # required job is what refuses the merge if it did not. The trees it reads
       # are the ones `deps` has just installed.
       - name: Third-party notices match what the tasks bundle (Release PR only)
