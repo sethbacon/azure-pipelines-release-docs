@@ -10,6 +10,14 @@
 > lists only new commits. Nothing was ever published to the Visual Studio Marketplace under any of
 > these versions.
 
+## [1.2.2](https://github.com/sethbacon/azure-pipelines-release-docs/compare/v1.2.1...v1.2.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** update js-yaml and glob for new advisories ([#364](https://github.com/sethbacon/azure-pipelines-release-docs/issues/364)) ([5b96b1b](https://github.com/sethbacon/azure-pipelines-release-docs/commit/5b96b1b1477714750a7d926d633b5f1d811f2fb9))
+* no second category after a lost answer, and keep a manifest that is not a list ([#363](https://github.com/sethbacon/azure-pipelines-release-docs/issues/363)) ([e3f2f1a](https://github.com/sethbacon/azure-pipelines-release-docs/commit/e3f2f1afbad370ec42d2651d2f2e3a30b96f3db9))
+
 ## [1.2.1](https://github.com/sethbacon/azure-pipelines-release-docs/compare/v1.2.0...v1.2.1) (2026-12-30)
 
 
